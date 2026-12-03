@@ -41,6 +41,8 @@ def iter_python_files(root):
 
 def find_docstrings(source, path="<source>"):
     # Return one record per module, class or function docstring found in the source text.
+    if not source or not source.strip():
+        raise ValueError("source text is empty or whitespace")
     tree = ast.parse(source, filename=path)
     source_lines = source.splitlines()
     found = []
