@@ -119,6 +119,7 @@ def convert_source(source, records):
         if item["body_len"] == 1:
             new_lines.append(indent + "pass\n")
         lines[start : end + 1] = new_lines
+    skipped.reverse()
     return "".join(lines), skipped
 
 
