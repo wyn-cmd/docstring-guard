@@ -144,6 +144,9 @@ def scan(paths):
 
 def fix_file(path, records, quiet):
     # Rewrite one file in place, refusing to write output that no longer parses.
+    if not os.path.isfile(path):
+        print(f"{path}: not an existing regular file", file=sys.stderr)
+        return None, []
     with open(path, "r", encoding="utf-8") as handle:
         source = handle.read()
     fixed, skipped = convert_source(source, records)
