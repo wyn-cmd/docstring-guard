@@ -200,6 +200,8 @@ def main(argv=None):
             )
         if not args.quiet:
             print(f"converted {len(records) - len(skipped_all)} docstring(s) in {len(by_file)} file(s)")
+        if errors:
+            return 2
         return 2 if failures else 0
 
     if not args.quiet:
