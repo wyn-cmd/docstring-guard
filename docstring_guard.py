@@ -164,6 +164,8 @@ def fix_file(path, records, quiet):
 
 
 def main(argv=None):
+    if isinstance(argv, str):
+        raise TypeError("argv must be a sequence of strings instead of a single string")
     parser = argparse.ArgumentParser(
         prog="docstring-guard",
         description="Report Python docstrings and optionally convert them into # comments.",
